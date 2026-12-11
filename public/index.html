@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Defines the character encoding -->
+    <meta charset="UTF-8" />
+
+    <!-- Makes the page responsive on different screen sizes -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- The title displayed in the browser tab -->
+    <title>ATTUNE - Adaptive AI Companion</title>
+
+    <!-- Connects our CSS file to this HTML page -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Main container for the entire application -->
+    <main class="app-container">
+      <!-- Application header -->
+      <header class="app-header">
+        <div>
+          <h1>ATTUNE</h1>
+          <p>Your conversational AI companion</p>
+        </div>
+
+        <span class="status-indicator">● AI ready</span>
+      </header>
+
+      <!-- Main chat area -->
+      <section class="chat-container">
+        <!-- Messages will appear inside this area -->
+        <div id="chat-messages" class="chat-messages">
+          <!-- Initial welcome message from ATTUNE -->
+          <div class="message assistant-message">
+            <div class="message-label">ATTUNE</div>
+            <div class="message-bubble">
+              Hello! I'm ATTUNE. What's on your mind today?
+            </div>
+          </div>
+        </div>
+
+        <!-- Message input area -->
+        <form id="chat-form" class="chat-input-area">
+          <input
+            type="text"
+            id="user-input"
+            placeholder="Type your message..."
+            autocomplete="off"
+            required
+          />
+
+          <button type="submit" id="send-button">Send</button>
+        </form>
+      </section>
+
+      <!-- Area for showing the current social presence style -->
+
+      <footer class="app-footer">
+        <!-- Label explaining the social presence setting -->
+        <label for="presence-control">Social presence:</label>
+
+        <!-- Allow the user to choose how ATTUNE communicates -->
+        <select id="presence-control">
+          <option value="adaptive">Adaptive (recommended)</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+
+        <!-- Display the style currently being used -->
+        <span id="presence-style">Adaptive</span>
+
+        <!-- Explain why ATTUNE selected its current style -->
+        <p id="presence-reason">
+          ATTUNE will adapt its conversational style to your needs.
+        </p>
+      </footer>
+
+      <!-- Feedback section for ATTUNE evaluation -->
+      <section class="feedback-container">
+        <!-- Heading and introduction -->
+        <h2>Share your feedback</h2>
+        <p>Help us understand your experience with ATTUNE.</p>
+
+        <!-- Feedback form -->
+        <form id="feedback-form">
+          <!-- Question 1 -->
+          <label for="appropriateness">
+            1. Did ATTUNE choose an appropriate social presence level?
+          </label>
+          <select id="appropriateness" required>
+            <option value="">Select an answer</option>
+            <option value="1">1 - Not at all</option>
+            <option value="2">2 - Slightly</option>
+            <option value="3">3 - Moderately</option>
+            <option value="4">4 - Very</option>
+            <option value="5">5 - Extremely</option>
+          </select>
+
+          <!-- Question 2 -->
+          <label for="naturalness">
+            2. How natural did the conversation feel?
+          </label>
+          <select id="naturalness" required>
+            <option value="">Select an answer</option>
+            <option value="1">1 - Not natural</option>
+            <option value="2">2 - Slightly natural</option>
+            <option value="3">3 - Moderately natural</option>
+            <option value="4">4 - Very natural</option>
+            <option value="5">5 - Extremely natural</option>
+          </select>
+
+          <!-- Question 3 -->
+          <label for="adaptation">
+            3. Could you notice differences between the social presence levels?
+          </label>
+          <select id="adaptation" required>
+            <option value="">Select an answer</option>
+            <option value="1">1 - Not at all</option>
+            <option value="2">2 - Slightly</option>
+            <option value="3">3 - Moderately</option>
+            <option value="4">4 - Clearly</option>
+            <option value="5">5 - Very clearly</option>
+          </select>
+
+          <!-- Question 4 -->
+          <label for="transparency">
+            4. Was ATTUNE's explanation for its selected style clear?
+          </label>
+          <select id="transparency" required>
+            <option value="">Select an answer</option>
+            <option value="1">1 - Not clear</option>
+            <option value="2">2 - Slightly clear</option>
+            <option value="3">3 - Moderately clear</option>
+            <option value="4">4 - Very clear</option>
+            <option value="5">5 - Extremely clear</option>
+          </select>
+
+          <!-- Question 5 -->
+          <label for="control">
+            5. Did you feel in control of ATTUNE's communication style?
+          </label>
+          <select id="control" required>
+            <option value="">Select an answer</option>
+            <option value="1">1 - Not at all</option>
+            <option value="2">2 - Slightly</option>
+            <option value="3">3 - Moderately</option>
+            <option value="4">4 - Very</option>
+            <option value="5">5 - Completely</option>
+          </select>
+
+          <!-- Optional written feedback -->
+          <label for="comments">
+            Anything else you'd like to share? (Optional)
+          </label>
+          <textarea
+            id="comments"
+            rows="4"
+            placeholder="What did you like? What could be improved?"
+          ></textarea>
+
+          <!-- Submit button -->
+          <button type="submit">Submit feedback</button>
+
+          <!-- Confirmation message -->
+          <p id="feedback-message"></p>
+        </form>
+      </section>
+    </main>
+
+    <!-- Connects our JavaScript file to the HTML page -->
+    <script src="script.js"></script>
+  </body>
+</html>
